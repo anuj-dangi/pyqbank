@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client"
 import { BookOpen, Upload, ShieldCheck, LibraryBig } from "lucide-react"
 import { api, preview } from "./api"
 import Archive from "./Archive"
+import Workspace from "./Workspace"
 import samples from "./samples.json"
 
 function App() {
@@ -41,7 +42,7 @@ function App() {
     </header>
     <main className="wrap">
       {error && <p role="alert">{error} <button onClick={refresh}>Retry</button></p>}
-      <Archive papers={papers} />
+      {admin || contributor ? <Workspace key={page} admin={admin} refresh={refresh} /> : <Archive papers={papers} />}
     </main>
   </>
 }
