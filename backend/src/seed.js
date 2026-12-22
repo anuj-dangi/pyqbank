@@ -1,9 +1,10 @@
+import { connectDatabase } from "./database.js"
 import mongoose from "mongoose"
 import { readFile } from "node:fs/promises"
 import { Paper } from "./models.js"
 import samples from "../../frontend/src/samples.json" with { type: "json" }
 
-await mongoose.connect(process.env.MONGO_URI || "mongodb://127.0.0.1:27017/pyqbank")
+await connectDatabase()
 try {
   if (await Paper.exists({})) {
     console.log("Archive already contains papers. Skipping samples.")
