@@ -129,3 +129,6 @@ button:disabled { opacity: .6; }
   .fields { grid-template-columns: 1fr; }
   .box { padding: 18px; }
 }
+.entry { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 16px; overflow-wrap: anywhere; }
+.entry button { flex: none; color: #993e30; font-size: 13px; }
+.entry a:hover { text-decoration: underline; }
