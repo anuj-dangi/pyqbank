@@ -4,7 +4,7 @@ A MERN archive for previous year question papers. Anyone can search and download
 
 ## Run locally
 
-Use Node.js 22.13+ and MongoDB running locally, or use a MongoDB Atlas connection string.
+Use Node.js 22.13+ and MongoDB. You can run MongoDB with Docker Compose, use an existing local installation or connect to MongoDB Atlas.
 
 ```sh
 cd frontend
@@ -16,6 +16,14 @@ cp .env.example .env
 ```
 
 Set `ADMIN_PASSWORD` in `backend/.env` to a private password of at least 8 characters. Change `MONGO_URI` if needed. Keep this file out of Git.
+
+If you need a local MongoDB server, run this from `backend` with Docker running.
+
+```sh
+docker compose up -d --wait
+```
+
+This starts MongoDB on `127.0.0.1:27017` for local development. Run `docker compose stop` to stop it. Your data stays in a Docker volume. If you see `ECONNREFUSED 127.0.0.1:27017`, start the database again with the command above.
 
 From `backend`, run the following commands. Skip the seed command for an empty archive.
 
