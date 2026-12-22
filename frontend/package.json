@@ -1,0 +1,17 @@
+{
+  "name": "pyqbank-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.jsx --bundle --minify --jsx=automatic --outfile=public/app.js",
+    "dev": "npm run build -- --watch"
+  },
+  "dependencies": {
+    "lucide-react": "1.51.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
