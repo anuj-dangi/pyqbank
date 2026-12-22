@@ -1,3 +1,4 @@
+import accounts, { signedIn, adminOnly } from "./accounts.js"
 import express from "express"
 import mongoose from "mongoose"
 import { fileURLToPath } from "node:url"
@@ -5,6 +6,7 @@ import { Paper } from "./models.js"
 
 const app = express()
 app.use(express.json())
+app.use("/api", accounts)
 app.use(express.static(fileURLToPath(new URL("../../frontend/public/", import.meta.url)), {
   index: "index.html"
 }))
