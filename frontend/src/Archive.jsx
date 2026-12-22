@@ -30,7 +30,7 @@ export function pdfLink(paper) {
 function PaperRow({ paper }) {
   const url = pdfLink(paper)
   return <div className="paper row">
-    <a className="subject" href={url} target="_blank" rel="noreferrer">
+    <a className="subject" title={paper.department + " · Open PDF"} href={url} target="_blank" rel="noreferrer">
       <span className="file"><FileText size={21} /></span>
       <span>{paper.subject}
         <small>{paper.code} · {paper.program} · Sem {paper.semester}</small>
@@ -39,7 +39,7 @@ function PaperRow({ paper }) {
     <span className="prof">{paper.professor}</span>
     <span>{paper.examYear}</span>
     <span className={paper.exam === "Major" ? "tag major" : "tag"}>{paper.exam}</span>
-    <a className="download" href={url} download={`${paper.code}-${paper.examYear}-${paper.exam}.pdf`}>
+    <a className="download" aria-label={`Download ${paper.subject} ${paper.exam} ${paper.examYear}`} href={url} download={`${paper.code}-${paper.examYear}-${paper.exam}.pdf`}>
       <Download size={16} />Download
     </a>
   </div>
@@ -75,7 +75,7 @@ export default function Archive({ papers }) {
     return <Select key={key} label={label} value={filters[key] || ""} change={change} options={options} />
   })
 
-  const words = search.trim().toLowerCase().split(/\s+/)
+  const words = search.trim().toLowerCase().replace(/\bprof(essor)?\.?\s+/g, "").split(/\s+/)
   results = results.filter(p => {
     const text = [p.subject, p.code, p.professor, p.examYear, p.exam, p.department, p.program].join(" ").toLowerCase()
     return (!exam || p.exam === exam) && words.every(word => text.includes(word))
@@ -97,7 +97,7 @@ export default function Archive({ papers }) {
       document.getElementById("results").scrollIntoView({ behavior: "smooth" })
     }}>
       <Search size={21} />
-      <input type="search" aria-label="Search papers" placeholder="Search by subject, course code, professor or year..."
+      <input type="search" aria-label="Search papers" placeholder="Search papers by subject, code, professor or year..."
         value={search} onChange={e => { setSearch(e.target.value); setLimit(10) }} />
       <button className="primary">Search</button>
     </form>

@@ -43,6 +43,7 @@ function App() {
     </header>
     <main className="wrap">
       {error && <p role="alert">{error} <button onClick={refresh}>Retry</button></p>}
+      {preview && (admin || contributor) && <p className="empty">This preview is read-only. Start the server to sign in.</p>}
       {admin || contributor ?
         <Workspace key={page} admin={admin} refresh={refresh}>
           <Admin papers={papers} refresh={refresh} />
